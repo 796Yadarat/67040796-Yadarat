@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Mitr", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-campus: #f4f7fb;
+  --color-card: #ffffff;
+  --color-ink: #223047;
+  --color-ink-muted: #5b6b83;
+  --color-ink-soft: #7f8ea3;
+  --color-line: #e2e8f2;
+  --color-sky-brand: #3c64d8;
+  --color-sky-hover: #2e51b8;
+  --color-sky-soft: #ebf1ff;
+  --color-mint-soft: #e6f7f1;
+  --color-mint-ink: #117558;
+  --color-peach-soft: #fff3e2;
+  --color-peach-ink: #a15c00;
+  --color-rose-soft: #fdeef0;
+  --color-rose-ink: #b2314c;
+  --color-lavender-soft: #f2edff;
+  --color-lavender-ink: #5a3eb2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-campus);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes soft-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentle-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-soft-pop {
+  animation: soft-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-bounce {
+  animation: gentle-bounce 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-pop,
+  .animate-gentle-bounce {
+    animation: none;
+  }
+}
